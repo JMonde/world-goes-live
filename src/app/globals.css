@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #4545CD;
+  --color-brand-dark: #3535A0;
+  --color-surface: #f8fafc;
+  --color-surface-dark: #0f172a;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.maplibregl-popup-content {
+  padding: 12px !important;
+  border-radius: 12px !important;
+  max-width: 280px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.hotspot-marker {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hotspot-marker:hover { transform: scale(1.35); }
+
+.hotspot-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #e03131);
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 0 calc(var(--glow, 8) * 1px) rgba(224, 49, 49, 0.6);
+  animation: dot-pulse var(--duration, 2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hotspot-ring {
+  position: absolute;
+  inset: calc(var(--size, 30) * -0.3px);
+  border-radius: 50%;
+  border: 2px solid rgba(224, 49, 49, 0.4);
+  animation: ring-expand var(--duration, 2s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+.hotspot-ring:nth-child(3) {
+  animation-delay: calc(var(--delay, 0s) + var(--duration, 2s) * 0.33);
+}
+
+@keyframes dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 calc(var(--glow, 8) * 1px) rgba(224, 49, 49, calc(var(--intensity, 0.5) * 0.6));
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 calc(var(--glow, 8) * 1.8px) rgba(224, 49, 49, calc(var(--intensity, 0.5) * 0.9));
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ring-expand {
+  0% {
+    opacity: calc(var(--intensity, 0.5) * 0.7);
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
